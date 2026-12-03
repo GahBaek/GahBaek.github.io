@@ -5,7 +5,6 @@ permalink: /paper-reviews/
 
 <header class="page-heading">
   <h1>Paper Reviews</h1>
-  <p>Notes and takeaways from papers on AI and software security.</p>
 </header>
 
 {% assign reviews = site.paper_reviews | sort: "date" | reverse %}

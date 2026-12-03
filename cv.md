@@ -34,6 +34,7 @@ permalink: /cv/
 <section class="section">
   <div class="section-head"><h2>Awards</h2></div>
   <ul class="cv-list">
+    <li><span class="when">2026</span><div><strong>네이버클라우드 대표이사상</strong> · ACDC (AI 해킹방어대회)<span class="sub"><a class="text-link" href="https://n.news.naver.com/article/092/0002447894" target="_blank" rel="noopener">News ↗</a></span></div></li>
     <li><span class="when">2026</span><div><strong>2nd place</strong> · AI Prompt Challenge</div></li>
   </ul>
 </section>

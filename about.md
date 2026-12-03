@@ -5,7 +5,6 @@ permalink: /about/
 
 <header class="page-heading">
   <h1>About</h1>
-  <p>I am a student interested in security, especially web security, software security, program analysis, and network security.</p>
 </header>
 
 <section class="section">
