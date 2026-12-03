@@ -18,11 +18,7 @@ permalink: /about/
 <section class="section">
   <div class="section-head"><h2>Research interests</h2></div>
   <ul class="plain-list">
-    <li>Web authentication and authorization</li>
-    <li>Static and dynamic analysis</li>
-    <li>Vulnerability discovery</li>
-    <li>Secure software development</li>
-    <li>Network packet analysis</li>
+    <li>AI for Security</li>
   </ul>
 </section>
 
