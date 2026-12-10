@@ -20,6 +20,18 @@ permalink: /
   </div>
 </section>
 
+{% assign latest_briefing = site.briefings | sort: "date" | last %}
+{% if latest_briefing and latest_briefing.news and latest_briefing.news != "" %}
+<section class="section">
+  <div class="section-head">
+    <h2>Security news · {{ latest_briefing.date | date: "%m.%d" }}</h2>
+    <a href="{{ '/briefing/' | relative_url }}">Full briefing →</a>
+  </div>
+  <div class="article-body news-digest">
+{{ latest_briefing.news | markdownify }}
+  </div>
+</section>
+{% else %}
 <section class="section">
   <div class="section-head">
     <h2>Recent posts</h2>
@@ -35,6 +47,7 @@ permalink: /
   {% endfor %}
   </ul>
 </section>
+{% endif %}
 
 {% assign reviews = site.paper_reviews | sort: "date" | reverse %}
 <section class="section">

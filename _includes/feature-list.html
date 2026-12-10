@@ -1,0 +1,26 @@
+{% comment %} Thumbnail + text rows for publications and awards. Pass items=site.data.<file>. {% endcomment %}
+<ul class="feature-list">
+{% for item in include.items %}
+  <li class="feature-item">
+    {% if item.image and item.image != "" %}
+    <a class="feature-thumb" href="{{ item.image | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="lazy">
+    </a>
+    {% else %}
+    <div class="feature-thumb feature-thumb-empty" aria-hidden="true">{{ item.year }}</div>
+    {% endif %}
+    <div class="feature-body">
+      <strong class="feature-title">{{ item.title }}</strong>
+      {% if item.authors and item.authors != "" %}
+      <span class="feature-authors">{{ item.authors | replace: "백가현", "<b>백가현</b>" | replace: "Gahyun Baek", "<b>Gahyun Baek</b>" }}</span>
+      {% endif %}
+      <span class="feature-venue">{{ item.venue }}{% if item.year %} · {{ item.year }}{% endif %}</span>
+      {% if item.links and item.links.size > 0 %}
+      <span class="feature-links">
+        {% for link in item.links %}<a href="{{ link.url | relative_url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endfor %}
+      </span>
+      {% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>

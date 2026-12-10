@@ -141,6 +141,16 @@ def generate(prompt: str, api_key: str, search: bool) -> tuple[str, list[tuple[s
     return text, sources
 
 
+def news_section(text: str) -> str:
+    """Return the body of the first `## ...뉴스...` section (shown on the home page)."""
+    sections = re.split(r"^##\s+", text, flags=re.M)[1:]
+    for sec in sections:
+        heading, _, body = sec.partition("\n")
+        if "뉴스" in heading or "news" in heading.lower():
+            return body.strip()
+    return sections[0].partition("\n")[2].strip() if sections else ""
+
+
 def archive_old(today: datetime.date) -> None:
     """Move briefings from earlier days into the blog as _posts/YYYY-MM-DD-briefing.md."""
     for f in sorted(OUT_DIR.glob("*.md")):
@@ -184,6 +194,8 @@ def main() -> None:
         f"date: {today.isoformat()}\n"
         f"model: {MODEL}\n"
         f"mode: {MODE}\n"
+        # JSON strings are valid YAML, so this keeps newlines and quotes safe.
+        f"news: {json.dumps(news_section(text), ensure_ascii=False)}\n"
         "---\n\n"
         "{% raw %}\n" + text + "\n{% endraw %}\n",
         encoding="utf-8",

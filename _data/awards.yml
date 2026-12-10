@@ -1,0 +1,17 @@
+# Shown on /cv/ under Awards, newest first. Same fields as publications.yml.
+
+- title: "네이버클라우드 대표이사상"
+  venue: "ACDC (AI 해킹방어대회)"
+  year: 2026
+  image: "/assets/files/images/web/acdc-2026.jpg"
+  links:
+    - label: "News"
+      url: "https://n.news.naver.com/article/092/0002447894"
+
+- title: "2nd place"
+  venue: "AI Prompt Challenge"
+  year: 2026
+  image: "/assets/files/images/web/ai-prompt-challenge-2026.jpg"
+  links:
+    - label: "News"
+      url: "https://www.boannews.com/news/articleView.html?idxno=144752"
