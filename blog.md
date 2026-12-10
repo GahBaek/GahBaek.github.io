@@ -5,21 +5,19 @@ permalink: /blog/
 
 <header class="page-heading">
   <h1>Blog</h1>
+  <p>지난 Daily Briefing 모음. 오늘 브리핑은 <a class="text-link" href="{{ '/briefing/' | relative_url }}">Briefing</a>에서 볼 수 있어요.</p>
 </header>
 
-<ul class="category-row">
-  <li><a class="active" aria-current="page" href="{{ '/blog/' | relative_url }}">All<span class="count">{{ site.posts | size }}</span></a></li>
-{% for category in site.categories %}
-  <li><a href="{{ '/blog/' | relative_url }}{{ category[0] }}/">{{ category[0] }}<span class="count">{{ category[1] | size }}</span></a></li>
-{% endfor %}
-</ul>
+{% if site.posts.size == 0 %}
+<p class="entry-empty">아직 보관된 브리핑이 없어요.</p>
+{% endif %}
 
 <ul class="entry-list" id="all-posts-list">
 {% for post in site.posts %}
   <li><a href="{{ post.url | relative_url }}">
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
     <span class="title">{{ post.title }}</span>
-    <span class="tag">{{ post.categories | first }}</span>
+    <span class="tag"></span>
   </a></li>
 {% endfor %}
 </ul>

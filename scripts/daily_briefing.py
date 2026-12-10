@@ -153,6 +153,7 @@ def news_section(text: str) -> str:
 
 def archive_old(today: datetime.date) -> None:
     """Move briefings from earlier days into the blog as _posts/YYYY-MM-DD-briefing.md."""
+    POSTS_DIR.mkdir(exist_ok=True)
     for f in sorted(OUT_DIR.glob("*.md")):
         if f.stem >= today.isoformat():
             continue

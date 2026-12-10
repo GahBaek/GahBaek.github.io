@@ -31,7 +31,7 @@ permalink: /
 {{ latest_briefing.news | markdownify }}
   </div>
 </section>
-{% else %}
+{% elsif site.posts.size > 0 %}
 <section class="section">
   <div class="section-head">
     <h2>Recent posts</h2>
