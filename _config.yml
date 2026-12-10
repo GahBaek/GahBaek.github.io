@@ -7,11 +7,15 @@ markdown: kramdown
 permalink: /blog/:categories/:year/:month/:day/:title/
 exclude:
   - ".jekyll-serve.log"
+  - scripts
 
 collections:
   paper_reviews:
     output: true
     permalink: /paper-reviews/:name/
+  briefings:
+    output: true
+    permalink: /briefing/:name/
 
 defaults:
   - scope:
@@ -24,6 +28,11 @@ defaults:
       type: "paper_reviews"
     values:
       layout: review
+  - scope:
+      path: ""
+      type: "briefings"
+    values:
+      layout: briefing
   - scope:
       path: ""
     values:
