@@ -1,8 +1,10 @@
 """Generate today's briefing with the Gemini API and save it as a Jekyll page.
 
 Run by .github/workflows/daily-briefing.yml. Needs GEMINI_API_KEY in the environment.
-Google Search grounding is paid-only, so the script collects recent items from the RSS
-feeds below itself and asks Gemini (free tier) only to summarize them.
+BRIEFING_MODE picks where the news comes from:
+  search (default) - Gemini's Google Search grounding (needs a paid-tier API key)
+  rss              - the script collects recent items from FEEDS and Gemini only summarizes
+                     them (works on the free tier)
 The prompt lives in scripts/briefing_prompt.md so it can be edited without touching code.
 """
 
@@ -24,6 +26,7 @@ PROMPT_FILE = ROOT / "scripts" / "briefing_prompt.md"
 OUT_DIR = ROOT / "_briefings"
 POSTS_DIR = ROOT / "_posts"
 MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+MODE = os.environ.get("BRIEFING_MODE") or "search"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
 # (section, feed url, max items). A feed that fails to load is skipped.
@@ -104,8 +107,10 @@ def collect_sources(now: datetime.datetime) -> str:
     return "\n".join(out)
 
 
-def generate(prompt: str, api_key: str) -> str:
+def generate(prompt: str, api_key: str, search: bool) -> tuple[str, list[tuple[str, str]]]:
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
+    if search:
+        body["tools"] = [{"google_search": {}}]
     req = urllib.request.Request(
         API_URL,
         data=json.dumps(body).encode("utf-8"),
@@ -125,7 +130,15 @@ def generate(prompt: str, api_key: str) -> str:
     text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", [])).strip()
     if not text:
         sys.exit(f"Gemini returned empty text (finishReason={cand.get('finishReason')})")
-    return text
+
+    sources, seen = [], set()
+    for chunk in cand.get("groundingMetadata", {}).get("groundingChunks", []):
+        web = chunk.get("web") or {}
+        uri = web.get("uri")
+        if uri and uri not in seen:
+            seen.add(uri)
+            sources.append((web.get("title") or uri, uri))
+    return text, sources
 
 
 def archive_old(today: datetime.date) -> None:
@@ -149,13 +162,17 @@ def main() -> None:
 
     now = datetime.datetime.now(ZoneInfo("Asia/Seoul"))
     today = now.date()
-    prompt = (
-        f"오늘 날짜: {today.isoformat()}\n\n"
-        + PROMPT_FILE.read_text(encoding="utf-8")
-        + "\n\n---\n아래는 최근 48시간 동안 수집한 자료야. 이 자료에 있는 내용만 사용해.\n\n"
-        + collect_sources(now)
-    )
-    text = generate(prompt, api_key)
+    prompt = f"오늘 날짜: {today.isoformat()}\n\n" + PROMPT_FILE.read_text(encoding="utf-8")
+    if MODE == "rss":
+        prompt += (
+            "\n\n---\n아래는 최근 48시간 동안 수집한 자료야. 이 자료에 있는 내용만 사용해.\n\n"
+            + collect_sources(now)
+        )
+    else:
+        prompt += "\n\nGoogle 검색으로 최근 24~48시간 사이의 소식을 찾아서 작성해."
+    text, sources = generate(prompt, api_key, search=MODE != "rss")
+    if sources:
+        text += "\n\n## Sources\n\n" + "\n".join(f"- [{title}]({uri})" for title, uri in sources)
 
     OUT_DIR.mkdir(exist_ok=True)
     archive_old(today)
@@ -166,6 +183,7 @@ def main() -> None:
         f"title: {json.dumps(f'Daily Briefing · {today:%Y.%m.%d}', ensure_ascii=False)}\n"
         f"date: {today.isoformat()}\n"
         f"model: {MODEL}\n"
+        f"mode: {MODE}\n"
         "---\n\n"
         "{% raw %}\n" + text + "\n{% endraw %}\n",
         encoding="utf-8",

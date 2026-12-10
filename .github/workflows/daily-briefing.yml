@@ -26,6 +26,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BRIEFING_MODE: ${{ vars.BRIEFING_MODE }}
         run: python scripts/daily_briefing.py
 
       - name: Commit and push
