@@ -22,36 +22,47 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="{{ '/' | relative_url }}">Gahyun Baek</a>
-      <div class="nav-links">
-        <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} class="active" aria-current="page"{% endif %}>About</a>
-        <a href="{{ '/paper-reviews/' | relative_url }}"{% if page.url contains '/paper-reviews' %} class="active" aria-current="page"{% endif %}>Reviews</a>
-        {% comment %} Projects page disabled until real projects replace the mock data in _data/projects.yml.
-        <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' %} class="active" aria-current="page"{% endif %}>Projects</a>
-        {% endcomment %}
-        <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} class="active" aria-current="page"{% endif %}>Blog</a>
-        <a href="{{ '/briefing/' | relative_url }}"{% if page.url contains '/briefing' %} class="active" aria-current="page"{% endif %}>Briefing</a>
-        <a href="{{ '/cv/' | relative_url }}"{% if page.url contains '/cv' %} class="active" aria-current="page"{% endif %}>CV</a>
-        <a href="{{ '/guestbook/' | relative_url }}"{% if page.url contains '/guestbook' %} class="active" aria-current="page"{% endif %}>Guestbook</a>
+  {% assign nav = "About|/about/,Reviews|/paper-reviews/,Briefing|/briefing/,Blog|/blog/,CV|/cv/,Guestbook|/guestbook/" | split: "," %}
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <a class="profile" href="{{ '/' | relative_url }}">
+          <img class="profile-photo" src="{{ '/assets/files/Gahyun_Baek.jpg' | relative_url }}" alt="Portrait of Gahyun Baek">
+          <span class="profile-name">백가현</span>
+          <span class="profile-en">Gahyun Baek</span>
+        </a>
+        <p class="profile-role">M.S. student, Sungkyunkwan University<br>SecAI Lab · AI for Security</p>
+
+        <nav class="side-nav" aria-label="Primary navigation">
+          {% for item in nav %}{% assign parts = item | split: "|" %}
+          <a href="{{ parts[1] | relative_url }}"{% if page.url contains parts[1] %} class="active" aria-current="page"{% endif %}><span class="idx">{{ forloop.index | prepend: "0" }}</span><span class="bar"></span>{{ parts[0] }}</a>
+          {% endfor %}
+        </nav>
+
+        <div class="sidebar-foot">
+          <ul class="side-links">
+            <li><a href="mailto:gusqorrk@gmail.com">Email</a></li>
+            <li><a href="https://github.com/gahyunBaek" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/gahyun-baek/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+        </div>
       </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
-        <span class="theme-icon" aria-hidden="true">☾</span>
-      </button>
-    </nav>
-  </header>
+    </aside>
 
-  <main class="container">
-    {{ content }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>© {{ site.time | date: '%Y' }} Gahyun Baek</p>
-      <p><a href="mailto:gusqorrk@gmail.com">Email</a> · <a href="https://github.com/gahyunBaek" target="_blank" rel="noopener">GitHub</a></p>
+    <div class="main-col">
+      <main class="container">
+        {{ content }}
+      </main>
+      <footer class="site-footer">
+        <p>© {{ site.time | date: '%Y' }} Gahyun Baek</p>
+        <p>Built with Jekyll · Briefings by Gemini</p>
+      </footer>
     </div>
-  </footer>
+  </div>
+
   <script>
     (function () {
       var button = document.querySelector('.theme-toggle');

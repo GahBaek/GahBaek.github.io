@@ -3,23 +3,6 @@ title: Home
 permalink: /
 ---
 
-<section class="intro">
-  <div>
-    <h1>백가현<span class="en">Gahyun Baek</span></h1>
-    <p class="role">M.S. student in Software, Sungkyunkwan University<br>SecAI Lab · AI for Security</p>
-    <p class="bio">I study security, focusing on web security, program analysis, software security, and network security.</p>
-    <ul class="link-row">
-      <li><a href="mailto:gusqorrk@gmail.com">Email</a></li>
-      <li><a href="https://github.com/gahyunBaek" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/gahyun-baek/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
-    </ul>
-  </div>
-  <div class="portrait-cell">
-    <img class="portrait" src="{{ '/assets/files/Gahyun_Baek.jpg' | relative_url }}" alt="Portrait of Gahyun Baek">
-  </div>
-</section>
-
 {% assign latest_briefing = site.briefings | sort: "date" | last %}
 {% if latest_briefing and latest_briefing.news and latest_briefing.news != "" %}
 <section class="section">
