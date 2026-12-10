@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROMPT_FILE = ROOT / "scripts" / "briefing_prompt.md"
 OUT_DIR = ROOT / "_briefings"
+POSTS_DIR = ROOT / "_posts"
 MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
@@ -58,6 +59,20 @@ def extract(response: dict) -> tuple[str, list[tuple[str, str]]]:
     return text, sources
 
 
+def archive_old(today: datetime.date) -> None:
+    """Move briefings from earlier days into the blog as _posts/YYYY-MM-DD-briefing.md."""
+    for f in sorted(OUT_DIR.glob("*.md")):
+        if f.stem >= today.isoformat():
+            continue
+        text = f.read_text(encoding="utf-8")
+        # Front matter starts with "---\n"; add the blog category right after it.
+        text = text.replace("---\n", '---\ncategories: ["Briefing"]\n', 1)
+        dest = POSTS_DIR / f"{f.stem}-briefing.md"
+        dest.write_text(text, encoding="utf-8")
+        f.unlink()
+        print(f"Archived {f.name} -> _posts/{dest.name}")
+
+
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -71,6 +86,7 @@ def main() -> None:
         text += "\n\n## Sources\n\n" + "\n".join(f"- [{title}]({uri})" for title, uri in sources)
 
     OUT_DIR.mkdir(exist_ok=True)
+    archive_old(today)
     out = OUT_DIR / f"{today.isoformat()}.md"
     # raw/endraw keeps any {{ }} or {% %} in Gemini's output from being run as Liquid.
     out.write_text(

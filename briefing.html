@@ -11,6 +11,8 @@ permalink: /briefing/
   <p>AI 보안 뉴스·논문 동향을 Gemini가 매일 아침 요약합니다.</p>
 </header>
 
+{% assign past = site.categories["Briefing"] %}
+
 {% if latest %}
 <article>
   <p class="article-meta">
@@ -21,11 +23,18 @@ permalink: /briefing/
     {{ latest.content }}
   </div>
 </article>
+{% else %}
+<p class="entry-empty">아직 오늘 브리핑이 없어요.</p>
+{% endif %}
 
+{% if past and past.size > 0 %}
 <section class="section">
-  <div class="section-head"><h2>Archive</h2></div>
+  <div class="section-head">
+    <h2>Previous briefings</h2>
+    <a href="{{ '/blog/Briefing/' | relative_url }}">All →</a>
+  </div>
   <ul class="entry-list">
-  {% for b in briefings %}
+  {% for b in past limit: 7 %}
     <li><a href="{{ b.url | relative_url }}">
       <time datetime="{{ b.date | date_to_xmlschema }}">{{ b.date | date: "%Y.%m.%d" }}</time>
       <span class="title">{{ b.title }}</span>
@@ -34,6 +43,4 @@ permalink: /briefing/
   {% endfor %}
   </ul>
 </section>
-{% else %}
-<p class="entry-empty">아직 브리핑이 없어요.</p>
 {% endif %}
