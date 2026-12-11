@@ -2,7 +2,7 @@ name: Daily briefing
 
 on:
   schedule:
-    - cron: "0 23 * * *"  # 08:00 KST
+    - cron: "46 22 * * *"  # 07:46 KST (off the hour; GitHub delays/skips top-of-hour schedules)
   workflow_dispatch:
 
 permissions:
