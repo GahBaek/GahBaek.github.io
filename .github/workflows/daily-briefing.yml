@@ -1,8 +1,8 @@
 name: Daily briefing
 
+# Triggered daily at 07:46 KST by cron-job.org calling the workflow_dispatch API
+# (GitHub's own schedule kept skipping runs). The Run workflow button still works too.
 on:
-  schedule:
-    - cron: "46 22 * * *"  # 07:46 KST (off the hour; GitHub delays/skips top-of-hour schedules)
   workflow_dispatch:
 
 permissions:
