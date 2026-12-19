@@ -166,6 +166,18 @@ def archive_old(today: datetime.date) -> None:
         print(f"Archived {f.name} -> _posts/{dest.name}")
 
 
+def recent_headlines(today: datetime.date, days: int = 4) -> list[str]:
+    """Bold item titles from the last few briefings, so Gemini can skip repeats."""
+    files = sorted(POSTS_DIR.glob("*-briefing.md")) + sorted(OUT_DIR.glob("*.md"))
+    titles = []
+    for f in files:
+        day = f.stem[:10]
+        if day >= today.isoformat() or day < (today - datetime.timedelta(days=days)).isoformat():
+            continue
+        titles += re.findall(r"^[-*]\s+\*\*(.+?)\*\*", f.read_text(encoding="utf-8"), flags=re.M)
+    return list(dict.fromkeys(titles))
+
+
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -180,7 +192,10 @@ def main() -> None:
             + collect_sources(now)
         )
     else:
-        prompt += "\n\nGoogle 검색으로 최근 24~48시간 사이의 소식을 찾아서 작성해."
+        prompt += "\n\n위 1단계 주제들을 Google 검색으로 하나씩 찾아서 작성해."
+    seen = recent_headlines(today)
+    if seen:
+        prompt += "\n\n최근 브리핑에서 이미 다룬 항목:\n" + "\n".join(f"- {t}" for t in seen)
     text, sources = generate(prompt, api_key, search=MODE != "rss")
     if sources:
         text += "\n\n## Sources\n\n" + "\n".join(f"- [{title}]({uri})" for title, uri in sources)

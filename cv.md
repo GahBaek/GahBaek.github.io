@@ -34,10 +34,11 @@ permalink: /cv/
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>Technical skills</h2></div>
+  <div class="section-head"><h2>Skills</h2></div>
   <ul class="cv-list">
     <li><span class="when">Programming</span><div>Python, Java, C/C++</div></li>
     <li><span class="when">Web</span><div>Spring Boot, REST APIs</div></li>
     <li><span class="when">Security</span><div>Linux</div></li>
+    <li><span class="when">Language</span><div>Korean (native), Chinese (HSK Level 5)</div></li>
   </ul>
 </section>
